@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dns-monitor</title>
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+<style>
+  body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+  .sub { color: #666; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1rem; margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #eee; }
+  th { background: #fafafa; font-weight: 600; }
+  tr.ok td.status { color: #0a7d2c; }
+  tr.err td.status { color: #b00020; }
+  code { background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+  <h1>dns-monitor</h1>
+  <div class="sub">auto-refresh every 5s</div>
+
+  <h2>Current status</h2>
+  <div hx-get="/partials/status" hx-trigger="load, every 5s">loading…</div>
+
+  <h2>Recent checks</h2>
+  <div hx-get="/partials/recent" hx-trigger="load, every 5s">loading…</div>
+</body>
+</html>

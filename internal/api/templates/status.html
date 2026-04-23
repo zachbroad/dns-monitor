@@ -1,0 +1,20 @@
+<table>
+  <thead>
+    <tr><th>Target</th><th>Host</th><th>Type</th><th>Status</th><th>Result</th><th>Latency</th><th>At</th></tr>
+  </thead>
+  <tbody>
+    {{range .}}
+    <tr class="{{statusClass .}}">
+      <td>{{.Target}}</td>
+      <td>{{.Host}}</td>
+      <td>{{.Type}}</td>
+      <td class="status">{{if .Error}}FAIL{{else}}OK{{end}}</td>
+      <td>{{if .Error}}<code>{{.Error}}</code>{{else}}{{.Result}}{{end}}</td>
+      <td>{{.LatencyMS}} ms</td>
+      <td>{{fmtTime .CheckedAt}}</td>
+    </tr>
+    {{else}}
+    <tr><td colspan="7">no checks yet</td></tr>
+    {{end}}
+  </tbody>
+</table>

@@ -1,0 +1,9 @@
+interval: 30s
+listen: ":8080"
+db_path: "dns-monitor.db"
+targets:
+  - name: example-a
+    host: example.com
+    type: A
+    expect:
+      - 93.184.216.34
