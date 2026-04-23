@@ -1,0 +1,47 @@
+{{$latest := .Latest}}
+{{$stats := .Stats}}
+
+{{if $latest}}
+<h2>Latest</h2>
+<table>
+  <tr><th>Host</th><td>{{$latest.Host}}</td></tr>
+  <tr><th>Type</th><td>{{$latest.Type}}</td></tr>
+  <tr><th>Status</th><td class="status {{if $latest.Error}}err{{else}}ok{{end}}">{{if $latest.Error}}FAIL{{else}}OK{{end}}</td></tr>
+  <tr><th>Result</th><td>{{if $latest.Error}}<code>{{$latest.Error}}</code>{{else}}{{$latest.Result}}{{end}}</td></tr>
+  <tr><th>Latency</th><td>{{$latest.LatencyMS}} ms</td></tr>
+  <tr><th>Checked at</th><td>{{fmtDateTime $latest.CheckedAt}}</td></tr>
+</table>
+{{else}}
+<p>No checks recorded for this target yet.</p>
+{{end}}
+
+<h2>Stats</h2>
+<div class="grid">
+  <div class="card"><div class="label">Total</div><div class="value">{{$stats.Total}}</div></div>
+  <div class="card"><div class="label">Success</div><div class="value">{{$stats.Successes}}</div></div>
+  <div class="card"><div class="label">Fail</div><div class="value">{{$stats.Failures}}</div></div>
+  <div class="card"><div class="label">Uptime</div><div class="value">{{pct $stats.Successes $stats.Total}}%</div></div>
+  <div class="card"><div class="label">Avg latency</div><div class="value">{{fmtFloat $stats.AvgLatency}} ms</div></div>
+  <div class="card"><div class="label">Min / Max</div><div class="value">{{$stats.MinLatency}} / {{$stats.MaxLatency}} ms</div></div>
+  <div class="card"><div class="label">First seen</div><div class="value">{{fmtDateTime $stats.FirstSeen}}</div></div>
+  <div class="card"><div class="label">Last seen</div><div class="value">{{fmtDateTime $stats.LastSeen}}</div></div>
+</div>
+
+<h2>History</h2>
+<table>
+  <thead>
+    <tr><th>At</th><th>Status</th><th>Result</th><th>Latency</th></tr>
+  </thead>
+  <tbody>
+    {{range .History}}
+    <tr class="{{statusClass .}}">
+      <td>{{fmtDateTime .CheckedAt}}</td>
+      <td class="status">{{if .Error}}FAIL{{else}}OK{{end}}</td>
+      <td>{{if .Error}}<code>{{.Error}}</code>{{else}}{{.Result}}{{end}}</td>
+      <td>{{.LatencyMS}} ms</td>
+    </tr>
+    {{else}}
+    <tr><td colspan="4">no history</td></tr>
+    {{end}}
+  </tbody>
+</table>

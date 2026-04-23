@@ -6,7 +6,7 @@
     {{range .}}
     <tr class="{{statusClass .}}">
       <td>{{fmtTime .CheckedAt}}</td>
-      <td>{{.Target}}</td>
+      <td><a href="/targets/{{.Target}}">{{.Target}}</a></td>
       <td>{{.Type}}</td>
       <td class="status">{{if .Error}}FAIL{{else}}OK{{end}}</td>
       <td>{{if .Error}}<code>{{.Error}}</code>{{else}}{{.Result}}{{end}}</td>

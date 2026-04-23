@@ -6,9 +6,10 @@
 <script src="https://unpkg.com/htmx.org@1.9.12"></script>
 <style>
   body { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
-  h1 { font-size: 1.25rem; margin-bottom: 0.25rem; }
-  .sub { color: #666; font-size: 0.85rem; margin-bottom: 1.5rem; }
+  h1 { font-size: 1.25rem; margin-bottom: 1.5rem; }
   h2 { font-size: 1rem; margin-top: 2rem; }
+  a { color: #0a58ca; text-decoration: none; }
+  a:hover { text-decoration: underline; }
   table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
   th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #eee; }
   th { background: #fafafa; font-weight: 600; }
@@ -19,7 +20,6 @@
 </head>
 <body>
   <h1>dns-monitor</h1>
-  <div class="sub">auto-refresh every 5s</div>
 
   <h2>Current status</h2>
   <div hx-get="/partials/status" hx-trigger="load, every 5s">loading…</div>

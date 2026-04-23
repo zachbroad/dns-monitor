@@ -5,7 +5,7 @@
   <tbody>
     {{range .}}
     <tr class="{{statusClass .}}">
-      <td>{{.Target}}</td>
+      <td><a href="/targets/{{.Target}}">{{.Target}}</a></td>
       <td>{{.Host}}</td>
       <td>{{.Type}}</td>
       <td class="status">{{if .Error}}FAIL{{else}}OK{{end}}</td>
