@@ -113,9 +113,10 @@ type TargetStats struct {
 func (s *Store) StatsFor(ctx context.Context, target string) (TargetStats, error) {
 	var st TargetStats
 	st.Target = target
-	var first, last sql.NullTime
+	var first, last sql.NullString
 	var avg sql.NullFloat64
 	var minL, maxL sql.NullInt64
+	var succ, fail sql.NullInt64
 	err := s.db.QueryRowContext(ctx, `
 		SELECT
 			COUNT(*),
@@ -124,9 +125,15 @@ func (s *Store) StatsFor(ctx context.Context, target string) (TargetStats, error
 			AVG(latency_ms), MIN(latency_ms), MAX(latency_ms),
 			MIN(checked_at), MAX(checked_at)
 		FROM checks WHERE target = ?`, target).
-		Scan(&st.Total, &st.Successes, &st.Failures, &avg, &minL, &maxL, &first, &last)
+		Scan(&st.Total, &succ, &fail, &avg, &minL, &maxL, &first, &last)
 	if err != nil {
 		return st, err
+	}
+	if succ.Valid {
+		st.Successes = succ.Int64
+	}
+	if fail.Valid {
+		st.Failures = fail.Int64
 	}
 	if avg.Valid {
 		st.AvgLatency = avg.Float64
@@ -138,12 +145,29 @@ func (s *Store) StatsFor(ctx context.Context, target string) (TargetStats, error
 		st.MaxLatency = maxL.Int64
 	}
 	if first.Valid {
-		st.FirstSeen = first.Time
+		st.FirstSeen = parseTime(first.String)
 	}
 	if last.Valid {
-		st.LastSeen = last.Time
+		st.LastSeen = parseTime(last.String)
 	}
 	return st, nil
+}
+
+func parseTime(s string) time.Time {
+	layouts := []string{
+		time.RFC3339Nano,
+		time.RFC3339,
+		"2006-01-02 15:04:05.999999999 -0700 MST",
+		"2006-01-02 15:04:05.999999999-07:00",
+		"2006-01-02 15:04:05-07:00",
+		"2006-01-02 15:04:05",
+	}
+	for _, l := range layouts {
+		if t, err := time.Parse(l, s); err == nil {
+			return t
+		}
+	}
+	return time.Time{}
 }
 
 func (s *Store) LatestPerTarget(ctx context.Context) ([]Check, error) {

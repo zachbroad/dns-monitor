@@ -31,7 +31,7 @@ func Run(ctx context.Context, cfg *config.Config, s *store.Store) error {
 
 func checkAll(ctx context.Context, cfg *config.Config, s *store.Store) {
 	for _, tgt := range cfg.Targets {
-		c := resolve(ctx, tgt)
+		c := Resolve(ctx, tgt)
 		if err := s.Insert(ctx, c); err != nil {
 			slog.Error("store insert", "err", err)
 		}
@@ -39,7 +39,7 @@ func checkAll(ctx context.Context, cfg *config.Config, s *store.Store) {
 	}
 }
 
-func resolve(ctx context.Context, tgt config.Target) store.Check {
+func Resolve(ctx context.Context, tgt config.Target) store.Check {
 	start := time.Now()
 	c := store.Check{
 		Target:    tgt.Name,
