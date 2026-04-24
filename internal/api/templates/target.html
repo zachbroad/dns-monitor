@@ -26,6 +26,6 @@
 <body>
   <div class="back"><a href="/">← all targets</a></div>
   <h1>{{.Name}}</h1>
-  <div hx-get="/partials/target/{{.Name}}" hx-trigger="load, every 5s">loading…</div>
+  <div hx-get="/partials/target/{{.Name}}" hx-trigger="load">loading…</div>
 </body>
 </html>
