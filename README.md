@@ -2,6 +2,16 @@
 
 Lightweight DNS uptime/drift monitor. Periodically resolves a set of configured DNS records, compares against expected answers, stores the history in SQLite, and serves an HTMX dashboard. Built with Go.
 
+## Screenshots
+
+**Dashboard** — current status per target plus a tail of recent checks, auto-refreshed every 5s via HTMX.
+
+![Dashboard](docs/src/assets/screenshots/dashboard.png)
+
+**Target detail** — latest answer, uptime / latency stats, and the per-target history.
+
+![Target detail](docs/src/assets/screenshots/target-detail.png)
+
 ## Features
 
 - **YAML-driven targets** -- declare DNS records to watch (A, AAAA, CNAME, MX, TXT, ...) with per-target expected answers

@@ -15,6 +15,13 @@ hero:
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import dashboard from '../../assets/screenshots/dashboard.png';
+import targetDetail from '../../assets/screenshots/target-detail.png';
+
+## Dashboard
+
+<Image src={dashboard} alt="dns-monitor dashboard showing per-target status and recent checks" />
 
 ## What it does
 
@@ -38,3 +45,9 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     Multi-arch distroless image published to `ghcr.io/zachbroad/dns-monitor` on every push to main.
   </Card>
 </CardGrid>
+
+## Per-target detail
+
+Click any target on the dashboard to see its latest answer, uptime and latency stats, and recent history.
+
+<Image src={targetDetail} alt="Per-target detail page with latest answer, stats cards, and history table" />

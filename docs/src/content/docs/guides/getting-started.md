@@ -48,6 +48,12 @@ targets:
 
 Restart the binary. Within `interval`, the dashboard will show one row per target with the latest resolved answer and its latency. If the resolved set drifts from `expect`, the row is flagged.
 
+![dns-monitor dashboard](../../../assets/screenshots/dashboard.png)
+
+Clicking a target name opens a detail page with its latest answer, uptime / latency stats, and history:
+
+![Target detail page](../../../assets/screenshots/target-detail.png)
+
 ## Next steps
 
 - [Configuration reference](/dns-monitor/reference/configuration/) — every field in `config.yaml`.
