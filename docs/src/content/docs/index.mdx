@@ -1,40 +1,40 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: dns-monitor
+description: Lightweight DNS uptime and drift monitor — YAML-configured checks, SQLite history, HTMX dashboard.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  tagline: A single Go binary that watches your DNS records and tells you when they drift.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get started
+      link: /dns-monitor/guides/getting-started/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
+    - text: View on GitHub
+      link: https://github.com/zachbroad/dns-monitor
       icon: external
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Next steps
+## What it does
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+  <Card title="Resolve on a schedule" icon="random">
+    Every `interval`, dns-monitor resolves every target you've declared and records the answer, latency, and any error.
+  </Card>
+  <Card title="Flag drift" icon="warning">
+    Declare expected answers per target. Mismatches are flagged in the history and shown in the dashboard.
+  </Card>
+  <Card title="SQLite history" icon="document">
+    All probes are persisted with `modernc.org/sqlite` — pure Go, no CGO, one file.
+  </Card>
+  <Card title="HTMX dashboard" icon="laptop">
+    Server-rendered status page at `:8080`. No JS build step.
+  </Card>
+  <Card title="MCP server" icon="puzzle">
+    A companion `dns-monitor-mcp` binary exposes the same data to Claude and other MCP clients.
+  </Card>
+  <Card title="Ships as a container" icon="rocket">
+    Multi-arch distroless image published to `ghcr.io/zachbroad/dns-monitor` on every push to main.
+  </Card>
 </CardGrid>

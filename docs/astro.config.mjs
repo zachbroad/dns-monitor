@@ -14,12 +14,17 @@ export default defineConfig({
 				{
 					label: 'Guides',
 					items: [
-						{ label: 'Example Guide', slug: 'guides/example' },
+						{ label: 'Getting started', slug: 'guides/getting-started' },
+						{ label: 'Docker & deployment', slug: 'guides/docker' },
+						{ label: 'MCP server', slug: 'guides/mcp-server' },
 					],
 				},
 				{
 					label: 'Reference',
-					autogenerate: { directory: 'reference' },
+					items: [
+						{ label: 'Configuration', slug: 'reference/configuration' },
+						{ label: 'CLI', slug: 'reference/cli' },
+					],
 				},
 			],
 		}),
