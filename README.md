@@ -4,13 +4,13 @@ Lightweight DNS uptime/drift monitor. Periodically resolves a set of configured 
 
 ## Screenshots
 
-**Dashboard** — current status per target plus a tail of recent checks, auto-refreshed every 5s via HTMX.
+**Dashboard** — current status per target plus a tail of recent checks.
 
-![Dashboard](docs/src/assets/screenshots/dashboard.png)
+<img src="docs/src/assets/screenshots/dashboard.png" alt="Dashboard" height="500">
 
 **Target detail** — latest answer, uptime / latency stats, and the per-target history.
 
-![Target detail](docs/src/assets/screenshots/target-detail.png)
+<img src="docs/src/assets/screenshots/target-detail.png" alt="Target detail" height="500">
 
 ## Features
 
@@ -106,3 +106,4 @@ cd docs && npm run dev
 
 - **`.github/workflows/docker.yml`** -- builds multi-arch images on every push to `main` and on tags, publishes to `ghcr.io/zachbroad/dns-monitor`.
 - **`.github/workflows/docs.yml`** -- builds the Starlight site and deploys to GitHub Pages when `docs/` changes.
+itHub Pages when `docs/` changes.
